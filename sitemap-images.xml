@@ -1,10 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://sitemaps.org"
-        xmlns:image="http://google.com">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+
   <url>
-    <loc>https://chris-delcuse.github.io</loc>
+    <loc>https://chris-delcuse.github.io/</loc>
+    
     <image:image>
       <image:loc>https://chris-delcuse.github.io/assets/img/chris-delcuse-0001.jpeg</image:loc>
     </image:image>
+
+    <image:image>
+      <image:loc>https://chris-delcuse.github.io/assets/icons/apple-touch-icon.png</image:loc>
+    </image:image>
   </url>
+
 </urlset>
