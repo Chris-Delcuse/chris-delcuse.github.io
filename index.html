@@ -64,9 +64,11 @@
   <link rel="manifest" href="https://chris-delcuse.github.io/site.webmanifest">
 
   <!-- Structured Data -->
-<script type="application/ld+json">
-{
+  <script type="application/ld+json">
+  {
   "@context": "https://schema.org",
+  "@graph": [
+    {
       "@type": "WebSite",
       "@id": "https://chris-delcuse.github.io/#website",
       "name": "Chris Delcuse • Official Website",
@@ -81,15 +83,11 @@
         "@id": "https://chris-delcuse.github.io/#organization",
         "name": "Chris Delcuse"
       }
-}
-</script>
-  
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
+    },
+    {
       "@type": "Person",
       "@id": "https://chris-delcuse.github.io/#person",
-      "name": "Chris Delcuse", 
+      "name": "Chris Delcuse",
       "givenName": "Chris",
       "familyName": "Delcuse",
       "pronouns": "he/his",
@@ -97,10 +95,10 @@
       "email": "chrisdelcuse@protonmail.com",
       "url": "https://chris-delcuse.github.io/",
       "image": {
-          "@type": "ImageObject",
-          "url": "https://chris-delcuse.github.io/assets/img/chris-delcuse-0001.jpeg",
-          "width": 400,
-          "height": 400
+        "@type": "ImageObject",
+        "url": "https://chris-delcuse.github.io/assets/img/chris-delcuse-0001.jpeg",
+        "width": 400,
+        "height": 400
       },
       "jobTitle": "R&D Engineer in Industry",
       "description": "R&D Engineer specialized in Electrotechnics. Content Creator, Guitarist and Motorsport Fan.",
@@ -110,34 +108,34 @@
         "name": "France"
       },
       "hasCredential": {
-      "@type": "EducationalOccupationalCredential",
-      "credentialCategory": "degree",
-      "educationalLevel": {
-        "@type": "DefinedTerm",
-        "name": "Level 5 EQF",
-        "termCode": "5",
-        "url": "https://europass.europa.eu/",
-        "inDefinedTermSet": {
-          "@type": "DefinedTermSet",
-          "name": "European Qualifications Framework (EQF)",
-          "url": "https://europass.europa.eu/en/description-eight-eqf-levels"
-        }
-      },
-      "name": "BTS Génie Électrotechnique",
-      "alternateName": "BTS Électrotechnique (Higher National Diploma in Electrical Engineering)",
-      "provider": {
-        "@type": "EducationalOrganization",
-        "name": "Auguste Béhal High School Campus"
-      },
-      "identifier": {
-        "@type": "PropertyValue",
-        "propertyID": "RNCP",
-        "value": "RNCP41007"
-      },
-      "recognizedBy": {
-        "@type": "Organization",
-        "name": "Ministère de l'Enseignement supérieur et de la Recherche",
-        "sameAs": "https://www.enseignementsup-recherche.gouv.fr"
+        "@type": "EducationalOccupationalCredential",
+        "credentialCategory": "degree",
+        "educationalLevel": {
+          "@type": "DefinedTerm",
+          "name": "Level 5 EQF",
+          "termCode": "5",
+          "url": "https://europass.europa.eu/",
+          "inDefinedTermSet": {
+            "@type": "DefinedTermSet",
+            "name": "European Qualifications Framework (EQF)",
+            "url": "https://europass.europa.eu/en/description-eight-eqf-levels"
+          }
+        },
+        "name": "BTS Génie Électrotechnique",
+        "alternateName": "BTS Électrotechnique (Higher National Diploma in Electrical Engineering)",
+        "provider": {
+          "@type": "EducationalOrganization",
+          "name": "Auguste Béhal High School Campus"
+        },
+        "identifier": {
+          "@type": "PropertyValue",
+          "propertyID": "RNCP",
+          "value": "RNCP41007"
+        },
+        "recognizedBy": {
+          "@type": "Organization",
+          "name": "Ministère de l'Enseignement supérieur et de la Recherche",
+          "sameAs": "https://www.enseignementsup-recherche.gouv.fr"
         }
       },
       "alumniOf": [
@@ -196,9 +194,10 @@
           "height": 512
         }
       }
+    }
+  ]
 }
-</script>
-
+  </script>
 </head>
   
   <!--Style css -->
