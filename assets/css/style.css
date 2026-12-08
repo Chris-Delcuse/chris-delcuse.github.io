@@ -167,12 +167,12 @@ footer {
 }
 
 #online-status {
-  left: max(16px, env(safe-area-inset-left));
+  left: max(20px, env(safe-area-inset-left));
   padding: 0 12px;
 }
 
 .theme-btn {
-  right: max(16px, env(safe-area-inset-right));
+  right: max(20px, env(safe-area-inset-right));
   width: 36px;
   padding: 0;
   cursor: pointer;
