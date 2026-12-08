@@ -247,6 +247,78 @@
   
   <!-- theme.js -->
   <script src="/assets/js/theme.js"></script>
+  <script>
+  // === Service Worker ===
+  if ('serviceWorker' in navigator) {
+    let refreshing = false;
 
+    navigator.serviceWorker.register('/sw.js')
+      .then((reg) => {
+        console.log('Service Worker enregistré');
+
+        // Détection d'une nouvelle version
+        reg.addEventListener('updatefound', () => {
+          const newWorker = reg.installing;
+          newWorker.addEventListener('statechange', () => {
+            if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+              // Affiche le bandeau de mise à jour
+              showUpdateBanner();
+            }
+          });
+        });
+      })
+      .catch((err) => console.log('Erreur SW:', err));
+
+    // Quand le nouvel SW prend le contrôle → on recharge
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!refreshing) {
+        refreshing = true;
+        window.location.reload();
+      }
+    });
+  }
+
+  // === Bandeau de mise à jour ===
+  function showUpdateBanner() {
+    const banner = document.createElement('div');
+    banner.id = 'update-banner';
+    banner.innerHTML = `
+      Nouvelle version disponible
+      <button onclick="updateApp()">Actualiser</button>
+    `;
+    document.body.appendChild(banner);
+  }
+
+  function updateApp() {
+    if (navigator.serviceWorker.controller) {
+      navigator.serviceWorker.controller.postMessage({ type: 'SKIP_WAITING' });
+    }
+    // On force aussi le skipWaiting côté SW
+    navigator.serviceWorker.getRegistration().then((reg) => {
+      if (reg && reg.waiting) {
+        reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+      }
+    });
+  }
+
+  // === Indicateur Online / Offline ===
+  function updateOnlineStatus() {
+    const status = document.getElementById('online-status');
+    if (!status) return;
+
+    if (navigator.onLine) {
+      status.textContent = '● En ligne';
+      status.className = 'online';
+    } else {
+      status.textContent = '● Hors ligne';
+      status.className = 'offline';
+    }
+  }
+
+  window.addEventListener('online', updateOnlineStatus);
+  window.addEventListener('offline', updateOnlineStatus);
+  updateOnlineStatus(); // au chargement
+  </script>
+  
 </body>
 </html>
