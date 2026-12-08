@@ -198,14 +198,14 @@
   ]
 }
   </script>
-<!--Style css -->
-  <link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/style.css">
 </head>
 
 <body>
+
   <button class="theme-btn" onclick="toggleTheme()" title="Changer de thème">🌓</button>
   <div id="online-status" class="online">● En ligne</div>
-  
+
   <div class="card">
     <div class="photo-wrapper">
       <img src="/assets/img/chris-delcuse-0001.jpeg" 
@@ -246,88 +246,77 @@
   </div>
   
   <!-- theme.js -->
-  <script src="/assets/js/theme.js"></script>
+ <script src="/assets/js/theme.js"></script>
+
   <script>
-  // === Service Worker ===
-  if ('serviceWorker' in navigator) {
-    let refreshing = false;
+    // === Service Worker ===
+    if ('serviceWorker' in navigator) {
+      let refreshing = false;
 
-    navigator.serviceWorker.register('/sw.js')
-      .then((reg) => {
-        console.log('Service Worker enregistré');
+      navigator.serviceWorker.register('/sw.js')
+        .then((reg) => {
+          console.log('Service Worker enregistré');
 
-        // Détection d'une nouvelle version
-        reg.addEventListener('updatefound', () => {
-          const newWorker = reg.installing;
-          newWorker.addEventListener('statechange', () => {
-            if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
-              // Affiche le bandeau de mise à jour
-              showUpdateBanner();
-            }
+          reg.addEventListener('updatefound', () => {
+            const newWorker = reg.installing;
+            newWorker.addEventListener('statechange', () => {
+              if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                showUpdateBanner();
+              }
+            });
           });
-        });
-      })
-      .catch((err) => console.log('Erreur SW:', err));
+        })
+        .catch((err) => console.log('Erreur SW:', err));
 
-    // Quand le nouvel SW prend le contrôle → on recharge
-    navigator.serviceWorker.addEventListener('controllerchange', () => {
-      if (!refreshing) {
-        refreshing = true;
-        window.location.reload();
-      }
-    });
-  }
-
-  // === Bandeau de mise à jour ===
-function showUpdateBanner() {
-  // Si le bandeau existe déjà, on ne le recrée pas
-  if (document.getElementById('update-banner')) return;
-
-  const banner = document.createElement('div');
-  banner.id = 'update-banner';
-  banner.innerHTML = `
-    Nouvelle version disponible
-    <button onclick="updateApp()">Actualiser</button>
-  `;
-  document.body.appendChild(banner);
-}
-
-function updateApp() {
-  navigator.serviceWorker.getRegistration().then((reg) => {
-    if (reg && reg.waiting) {
-      reg.waiting.postMessage({ type: 'SKIP_WAITING' });
-    } else {
-      // Au cas où, on force un rechargement
-      window.location.reload();
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (!refreshing) {
+          refreshing = true;
+          window.location.reload();
+        }
+      });
     }
-  });
-                                                 }
-    // On force aussi le skipWaiting côté SW
-    navigator.serviceWorker.getRegistration().then((reg) => {
-      if (reg && reg.waiting) {
-        reg.waiting.postMessage({ type: 'SKIP_WAITING' });
-      }
-    });
-  }
 
-  // === Indicateur Online / Offline ===
-  function updateOnlineStatus() {
-    const status = document.getElementById('online-status');
-    if (!status) return;
+    // === Bandeau de mise à jour ===
+    function showUpdateBanner() {
+      if (document.getElementById('update-banner')) return;
 
-    if (navigator.onLine) {
-      status.textContent = '● En ligne';
-      status.className = 'online';
-    } else {
-      status.textContent = '● Hors ligne';
-      status.className = 'offline';
+      const banner = document.createElement('div');
+      banner.id = 'update-banner';
+      banner.innerHTML = `
+        Nouvelle version disponible
+        <button onclick="updateApp()">Actualiser</button>
+      `;
+      document.body.appendChild(banner);
     }
-  }
 
-  window.addEventListener('online', updateOnlineStatus);
-  window.addEventListener('offline', updateOnlineStatus);
-  updateOnlineStatus(); // au chargement
+    function updateApp() {
+      navigator.serviceWorker.getRegistration().then((reg) => {
+        if (reg && reg.waiting) {
+          reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+        } else {
+          window.location.reload();
+        }
+      });
+    }
+
+    // === Indicateur Online / Offline ===
+    function updateOnlineStatus() {
+      const status = document.getElementById('online-status');
+      if (!status) return;
+
+      if (navigator.onLine) {
+        status.textContent = '● En ligne';
+        status.className = 'online';
+      } else {
+        status.textContent = '● Hors ligne';
+        status.className = 'offline';
+      }
+    }
+
+    window.addEventListener('online', updateOnlineStatus);
+    window.addEventListener('offline', updateOnlineStatus);
+    updateOnlineStatus();
   </script>
-  
+
 </body>
 </html>
