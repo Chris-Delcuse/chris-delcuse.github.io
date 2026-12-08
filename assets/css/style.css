@@ -146,45 +146,55 @@
       font-size: 0.8rem;
       color: var(--text-secondary);
     }
-
-    .theme-btn {
-      position: fixed;
-      top: max(16px, env(safe-area-inset-top));
-      right: max(16px, env(safe-area-inset-right));
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      cursor: pointer;
-      font-size: 1.2rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: var(--shadow);
-      z-index: 10;
-    }
-    /* Indicateur Online / Offline */
-#online-status {
+    /* Style commun aux deux éléments du haut */
+#online-status,
+.theme-btn {
   position: fixed;
   top: max(16px, env(safe-area-inset-top));
-  left: max(16px, env(safe-area-inset-left));
-  font-size: 0.75rem;
-  padding: 4px 10px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 500;
   border-radius: 20px;
   background: var(--card-bg);
   border: 1px solid var(--border);
+  color: var(--text-secondary);
+  box-shadow: var(--shadow);
   z-index: 10;
-  font-weight: 500;
+  transition: all 0.2s ease;
+  opacity: 0.85;
 }
 
+/* Position spécifique */
+#online-status {
+  left: max(16px, env(safe-area-inset-left));
+  padding: 0 12px;
+  gap: 6px;
+}
+
+.theme-btn {
+  right: max(16px, env(safe-area-inset-right));
+  width: 36px;
+  padding: 0;
+  cursor: pointer;
+  font-size: 1.05rem;
+}
+
+/* États de l’indicateur */
 #online-status.online {
   color: #34c759;
 }
 
 #online-status.offline {
   color: #ff3b30;
+}
+
+/* Hover */
+.theme-btn:hover,
+#online-status:hover {
+  opacity: 1;
 }
 
 /* Bandeau de mise à jour */
