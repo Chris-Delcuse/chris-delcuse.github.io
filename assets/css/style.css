@@ -149,7 +149,7 @@ footer {
 #online-status,
 .theme-btn {
   position: fixed;
-  top: max(20px, env(safe-area-inset-top));
+  top: max(12px, env(safe-area-inset-top));
   height: 36px;
   display: flex;
   align-items: center;
