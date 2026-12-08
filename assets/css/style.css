@@ -165,3 +165,58 @@
       box-shadow: var(--shadow);
       z-index: 10;
     }
+    /* Indicateur Online / Offline */
+#online-status {
+  position: fixed;
+  top: max(16px, env(safe-area-inset-top));
+  left: max(16px, env(safe-area-inset-left));
+  font-size: 0.75rem;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  z-index: 10;
+  font-weight: 500;
+}
+
+#online-status.online {
+  color: #34c759;
+}
+
+#online-status.offline {
+  color: #ff3b30;
+}
+
+/* Bandeau de mise à jour */
+#update-banner {
+  position: fixed;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--accent);
+  color: white;
+  padding: 12px 20px;
+  border-radius: 50px;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: var(--shadow);
+  z-index: 100;
+  animation: slideUp 0.3s ease;
+}
+
+#update-banner button {
+  background: white;
+  color: var(--accent);
+  border: none;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@keyframes slideUp {
+  from { transform: translateX(-50%) translateY(100px); opacity: 0; }
+  to   { transform: translateX(-50%) translateY(0); opacity: 1; }
+}
