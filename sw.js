@@ -1,4 +1,4 @@
-const CACHE_NAME = 'chris-delcuse-v1.2';
+const CACHE_NAME = 'chris-delcuse-v1.3';
 const ASSETS = [
   '/',
   '/index.html',
