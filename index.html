@@ -246,57 +246,14 @@
   </div>
   
   <!-- theme.js -->
- <script src="/assets/js/theme.js"></script>
+<script src="/assets/js/theme.js"></script>
 
   <script>
-    // === Service Worker ===
+    // === Service Worker (version simple) ===
     if ('serviceWorker' in navigator) {
-      let refreshing = false;
-
       navigator.serviceWorker.register('/sw.js')
-        .then((reg) => {
-          console.log('Service Worker enregistré');
-
-          reg.addEventListener('updatefound', () => {
-            const newWorker = reg.installing;
-            newWorker.addEventListener('statechange', () => {
-              if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
-                showUpdateBanner();
-              }
-            });
-          });
-        })
+        .then(() => console.log('Service Worker enregistré'))
         .catch((err) => console.log('Erreur SW:', err));
-
-      navigator.serviceWorker.addEventListener('controllerchange', () => {
-        if (!refreshing) {
-          refreshing = true;
-          window.location.reload();
-        }
-      });
-    }
-
-    // === Bandeau de mise à jour ===
-    function showUpdateBanner() {
-      if (document.getElementById('update-banner')) return;
-
-      const banner = document.createElement('div');
-      banner.id = 'update-banner';
-      banner.innerHTML = `
-        Nouvelle version disponible
-        <button onclick="updateApp()">Actualiser</button>
-      `;
-      document.body.appendChild(banner);
-    }
-
-    function updateApp() {
-      navigator.serviceWorker.getRegistration().then((reg) => {
-        if (reg && reg.waiting) {
-          reg.waiting.postMessage({ type: 'SKIP_WAITING' });
-        } else {
-          window.location.reload();
-        }
-      });
     }
 
     // === Indicateur Online / Offline ===
