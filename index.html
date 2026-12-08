@@ -279,20 +279,29 @@
   }
 
   // === Bandeau de mise à jour ===
-  function showUpdateBanner() {
-    const banner = document.createElement('div');
-    banner.id = 'update-banner';
-    banner.innerHTML = `
-      Nouvelle version disponible
-      <button onclick="updateApp()">Actualiser</button>
-    `;
-    document.body.appendChild(banner);
-  }
+function showUpdateBanner() {
+  // Si le bandeau existe déjà, on ne le recrée pas
+  if (document.getElementById('update-banner')) return;
 
-  function updateApp() {
-    if (navigator.serviceWorker.controller) {
-      navigator.serviceWorker.controller.postMessage({ type: 'SKIP_WAITING' });
+  const banner = document.createElement('div');
+  banner.id = 'update-banner';
+  banner.innerHTML = `
+    Nouvelle version disponible
+    <button onclick="updateApp()">Actualiser</button>
+  `;
+  document.body.appendChild(banner);
+}
+
+function updateApp() {
+  navigator.serviceWorker.getRegistration().then((reg) => {
+    if (reg && reg.waiting) {
+      reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+    } else {
+      // Au cas où, on force un rechargement
+      window.location.reload();
     }
+  });
+                                                 }
     // On force aussi le skipWaiting côté SW
     navigator.serviceWorker.getRegistration().then((reg) => {
       if (reg && reg.waiting) {
