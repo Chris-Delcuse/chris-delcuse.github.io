@@ -43,7 +43,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!document.querySelector('.main-nav')) {
     const nav = document.createElement('nav');
     nav.className = 'main-nav';
-    nav.setAttribute('data-nav-enabled', 'false'); // ← mode développement
+    nav.setAttribute('data-nav-enabled', 'true'); // ← mode développement
 
     nav.innerHTML = `
       <a href="/" class="nav-item" data-page="home">
