@@ -274,6 +274,22 @@
     window.addEventListener('offline', updateOnlineStatus);
     updateOnlineStatus();
   </script>
+  <script>
+  // Active l'icône de la page actuelle
+  document.addEventListener('DOMContentLoaded', () => {
+    const path = window.location.pathname;
+    let current = 'home';
+
+    if (path.includes('exp')) current = 'exp';
+    else if (path.includes('gallery')) current = 'gallery';
+    else if (path.includes('media')) current = 'media';
+    else if (path.includes('pub')) current = 'pub';
+    else if (path.includes('contact')) current = 'contact';
+
+    const active = document.querySelector(`.nav-item[data-page="${current}"]`);
+    if (active) active.classList.add('active');
+  });
+  </script>
 <!-- ===== NAVIGATION ===== -->
 <nav class="main-nav" data-nav-enabled="false">
   <a href="/" class="nav-item" data-page="home">
