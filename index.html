@@ -204,7 +204,7 @@
 <body>
 
   <button class="theme-btn" onclick="toggleTheme()" title="Changer de thème">🌓</button>
-  <div id="online-status" class="online">● En ligne</div>
+  
 
   <div class="card">
     <div class="photo-wrapper">
@@ -245,8 +245,9 @@
     <footer><span class="notranslate" translate="no">Pro Web Card © 2026 Chris Delcuse</span></footer>
   </div>
   
-  <!-- theme.js -->
-<script src="/assets/js/theme.js"></script>
+  <!-- Nav + theme.js -->
+  <script src="/assets/js/theme.js"></script>
+  <script src="/assets/js/nav.js"></script>
 
   <script>
     // === Service Worker  ===
@@ -255,67 +256,7 @@
         .then(() => console.log('Service Worker enregistré'))
         .catch((err) => console.log('Erreur SW:', err));
     }
-
-    // === Online / Offline Status ===
-    function updateOnlineStatus() {
-      const status = document.getElementById('online-status');
-      if (!status) return;
-
-      if (navigator.onLine) {
-        status.textContent = '● On line';
-        status.className = 'online';
-      } else {
-        status.textContent = '● Off line';
-        status.className = 'offline';
-      }
-    }
-
-    window.addEventListener('online', updateOnlineStatus);
-    window.addEventListener('offline', updateOnlineStatus);
-    updateOnlineStatus();
   </script>
-  <script>
-  // Active l'icône de la page actuelle
-  document.addEventListener('DOMContentLoaded', () => {
-    const path = window.location.pathname;
-    let current = 'home';
-
-    if (path.includes('exp')) current = 'exp';
-    else if (path.includes('gallery')) current = 'gallery';
-    else if (path.includes('media')) current = 'media';
-    else if (path.includes('pub')) current = 'pub';
-    else if (path.includes('contact')) current = 'contact';
-
-    const active = document.querySelector(`.nav-item[data-page="${current}"]`);
-    if (active) active.classList.add('active');
-  });
-  </script>
-<!-- ===== NAVIGATION ===== -->
-<nav class="main-nav" data-nav-enabled="false">
-  <a href="/" class="nav-item" data-page="home">
-    <span class="nav-icon">🏠</span>
-    <span class="nav-label">Home</span>
-  </a>
-  <a href="/exp.html" class="nav-item" data-page="exp">
-    <span class="nav-icon">📄</span>
-    <span class="nav-label">Experience</span>
-  </a>
-  <a href="/gallery.html" class="nav-item" data-page="gallery">
-    <span class="nav-icon">🖼</span>
-    <span class="nav-label">Gallery</span>
-  </a>
-  <a href="/media.html" class="nav-item" data-page="media">
-    <span class="nav-icon">▶️</span>
-    <span class="nav-label">Media</span>
-  </a>
-  <a href="/pub.html" class="nav-item" data-page="pub">
-    <span class="nav-icon">📰</span>
-    <span class="nav-label">Publications</span>
-  </a>
-  <a href="/contact.html" class="nav-item" data-page="contact">
-    <span class="nav-icon">📧</span>
-    <span class="nav-label">Contact</span>
-  </a>
-</nav>
+  
 </body>
 </html>
