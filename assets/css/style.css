@@ -298,35 +298,37 @@ footer {
   }
 }
 
-/* ---------- DESKTOP (barre horizontale large) ---------- */
+/* ---------- DESKTOP (barre en bas + texte) ---------- */
 @media (min-width: 768px) {
   .main-nav {
     position: fixed;
-    top: 70px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: min(720px, 92vw);
-    height: 52px;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 64px;
+    padding-bottom: env(safe-area-inset-bottom);
     justify-content: center;
-    gap: 8px;
+    gap: 10px;
     background: color-mix(in srgb, var(--card-bg) 92%, transparent);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    box-shadow: var(--shadow);
-    padding: 0 12px;
+    border-top: 1px solid var(--border);
+    border-radius: 0;          /* plus de coins arrondis */
+    box-shadow: none;
+    width: 100%;
+    transform: none;
+    top: auto;
   }
 
   .nav-item {
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 8px 14px;
+    padding: 10px 16px;
     border-radius: 12px;
     text-decoration: none;
     color: var(--text);
-    font-size: 0.9rem;
+    font-size: 0.95rem;
     font-weight: 500;
     transition: all 0.2s ease;
     opacity: 0.85;
@@ -334,7 +336,7 @@ footer {
   }
 
   .nav-icon {
-    font-size: 1.1rem;
+    font-size: 1.15rem;
   }
 
   .nav-label {
@@ -352,10 +354,13 @@ footer {
     opacity: 1;
   }
 
+  /* Espace en bas pour la barre */
   body {
-    padding-top: 140px;
+    padding-top: 80px; /* juste pour le status + theme */
+    padding-bottom: calc(64px + env(safe-area-inset-bottom) + 24px);
   }
 }
+
 
 /* ===== MODE DÉVELOPPEMENT ===== */
 .main-nav[data-nav-enabled="false"] .nav-item {
