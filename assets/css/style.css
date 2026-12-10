@@ -312,4 +312,9 @@ footer {
 }
 
 /* ===== MODE DÉVELOPPEMENT ===== */
-.main-nav[data-nav-enabled="
+.main-nav[data-nav-enabled="false"] .nav-item {
+  opacity: 0.22 !important;
+  pointer-events: none !important;
+  filter: grayscale(1);
+  cursor: default;
+}
