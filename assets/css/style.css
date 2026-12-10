@@ -105,8 +105,8 @@ h1 {
 }
 
 .links {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);  
+  display: flex;
+  /*  grid-template-columns: repeat(3, 1fr);  */
   gap: 8px;
   justify-content: center;
   margin: 24px 0;
