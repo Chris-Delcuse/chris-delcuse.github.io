@@ -130,6 +130,7 @@
   
   <!-- theme.js -->
 <script src="/assets/js/theme.js"></script>
+<script src="/assets/js/nav.js"></script>
 
   <script>
     // === Service Worker  ===
@@ -138,24 +139,6 @@
         .then(() => console.log('Service Worker enregistré'))
         .catch((err) => console.log('Erreur SW:', err));
     }
-
-    // === Online / Offline Status ===
-    function updateOnlineStatus() {
-      const status = document.getElementById('online-status');
-      if (!status) return;
-
-      if (navigator.onLine) {
-        status.textContent = '● On line';
-        status.className = 'online';
-      } else {
-        status.textContent = '● Off line';
-        status.className = 'offline';
-      }
-    }
-
-    window.addEventListener('online', updateOnlineStatus);
-    window.addEventListener('offline', updateOnlineStatus);
-    updateOnlineStatus();
   </script>
 
 </body>
