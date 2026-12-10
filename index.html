@@ -228,7 +228,6 @@
     <p class="bio">▶️ • 🎸• 🚘</p>
     <p class="bio">Content Creator • Guitarist</p>
     <p class="bio">Motorsport Fan</p>
-    <p class="bio">•</p>
 
     <div class="links">
       <a href="https://github.com/Chris-Delcuse/" class="link" target="_blank" rel="me noopener" translate="no" class="notranslate">GitHub</a>
@@ -246,18 +245,25 @@
     <footer><span class="notranslate" translate="no">Pro Web Card © 2026 Chris Delcuse</span></footer>
   </div>
   
-  <!-- Nav + theme.js -->
+  <!-- theme.js -->
+
   <script>
-  function toggleTheme() {
-     const current = document.documentElement.getAttribute('data-theme') || 'light';
-     setTheme(current === 'light' ? 'dark' : 'light');
+  function setTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('theme', theme);
   }
 
-  // Au chargement
+  function toggleTheme() {
+    const current = document.documentElement.getAttribute('data-theme') || 'light';
+    setTheme(current === 'light' ? 'dark' : 'light');
+  }
+
+  // Au chargement de la page
   const saved = localStorage.getItem('theme');
   const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
   setTheme(saved || (prefersDark ? 'dark' : 'light'));
   </script>
+  
   <!--
   <script>
     // === Service Worker  ===
