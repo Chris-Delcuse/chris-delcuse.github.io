@@ -148,8 +148,7 @@ footer {
 }
 
 /* ===== Theme ===== */
-/*
-#online-status,
+/*#online-status,*/
 .theme-btn {
   position: fixed;
   top: max(10px, env(safe-area-inset-top));
@@ -167,7 +166,7 @@ footer {
   z-index: 100;
   transition: all 0.2s ease;
   opacity: 0.85;
-} */
+}
 
 .theme-btn {
   right: max(20px, env(safe-area-inset-right));
