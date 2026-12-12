@@ -25,7 +25,6 @@
 }
 
 html {
-  /*scrollbar-gutter: stable;*/
   overscroll-behavior: none;
 }
 
@@ -148,7 +147,6 @@ footer {
 }
 
 /* ===== Theme ===== */
-/*#online-status,*/
 .theme-btn {
   position: fixed;
   top: max(10px, env(safe-area-inset-top));
