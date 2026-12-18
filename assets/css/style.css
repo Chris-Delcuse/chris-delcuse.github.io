@@ -175,7 +175,7 @@ footer {
     border-radius: 50%;
     text-decoration: none;
     color: var(--text);
-    background: var(--bg);
+    /*background: var(--bg);*/
     border: 1px solid var(--border);
     transition: all 0.2s ease;
     opacity: 0.85;
