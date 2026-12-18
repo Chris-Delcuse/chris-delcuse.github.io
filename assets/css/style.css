@@ -175,7 +175,7 @@ footer {
     border-radius: 50%;
     text-decoration: none;
     color: var(--text);
-    /* background: var(--bg); */
+    background: var(--bg);
     border: 1px solid var(--border);
     transition: all 0.2s ease;
     opacity: 0.85;
@@ -191,7 +191,7 @@ footer {
 
   .nav-item:hover,
   .nav-item.active {
-    /*background: var(--accent);*/
+    background: var(--accent);
     color: white;
     border-color: var(--accent);
     opacity: 1;
