@@ -155,11 +155,11 @@ footer {
     bottom: 0;
     left: 0;
     right: 0;
-    height: 62px;
+    /*height: 62px;*/
     padding-bottom: env(safe-area-inset-bottom);
     justify-content: center;
     gap: 6px;
-    /*background: color-mix(in srgb, var(--card-bg) 92%, transparent);*/
+    background: color-mix(in srgb, var(--card-bg) 92%, transparent);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     border-top: 1px solid var(--border);
