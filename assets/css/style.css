@@ -180,7 +180,7 @@ footer {
     transition: all 0.2s ease;
     opacity: 0.85;
   }
-
+  /*
   .nav-label {
     display: none;
   }
@@ -201,3 +201,4 @@ footer {
   body {
     padding-bottom: calc(62px + env(safe-area-inset-bottom) + 20px);
   }
+ */
