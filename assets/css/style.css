@@ -176,7 +176,7 @@ footer {
     text-decoration: none;
     color: var(--text);
     /*background: var(--bg);*/
-    border: 3px solid var(--border);
+    /*border: 1px solid var(--border);*/
     transition: all 0.2s ease;
     opacity: 0.85;
   }
@@ -188,7 +188,7 @@ footer {
   .nav-icon {
     font-size: 1.25rem;
   }
-  
+  /*
   .nav-item:hover,
   .nav-item.active {
     background: var(--accent);
@@ -197,7 +197,7 @@ footer {
     opacity: 1;
     transform: translateY(-2px);
   }
-  
+  */
   body {
     padding-bottom: calc(62px + env(safe-area-inset-bottom) + 20px);
   }
