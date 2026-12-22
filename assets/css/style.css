@@ -108,7 +108,7 @@ h1 {
 .links {
   display: grid; /* grille */
   flex-direction: column; /* forcer  passage a la ligne pour chaques elements */
-  align-items: center;
+  width: 70px;
   /*grid-template-columns: repeat(3, 1fr);*/
   gap: 8px;
   justify-content: center;
