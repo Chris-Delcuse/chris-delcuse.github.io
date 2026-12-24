@@ -201,5 +201,5 @@ footer {
   }
   */
   body {
-    padding-bottom: calc(62px + env(safe-area-inset-bottom) + 20px);
+    padding-bottom: calc(58px + env(safe-area-inset-bottom) + 24px);
   }
