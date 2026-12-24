@@ -219,25 +219,23 @@ footer {
   }
 
   .nav-item {
-    height: auto;          /* laisse grandir pour le label */
-    padding: 6px 4px;      /* un peu d’air */
-    width: auto;           /* optionnel : plus large si besoin */
-    min-width: 48px;
+    flex-direction: row;     /* icône + label côte à côte */
+    height: 42px;            /* un peu plus bas car plus horizontal */
+    width: auto;
+    padding: 0 12px;         /* espace horizontal */
+    border-radius: 50px;     /* forme plus allongée (pilule) */
+    gap: 0;
   }
 
   .main-nav {
-    padding-top: 4px;
-    padding-bottom: calc(4px + env(safe-area-inset-bottom));
-    }
+    padding-top: 6px;
+    padding-bottom: calc(6px + env(safe-area-inset-bottom));
+    gap: 8px;
+   }
   }
-  
-  body {
-  padding-bottom: calc(60px + env(safe-area-inset-bottom) + 24px);
-}
 
-/* Version un peu plus généreuse en paysage */
 @media (orientation: landscape) {
   body {
-    padding-bottom: calc(72px + env(safe-area-inset-bottom) + 24px);
+    padding-bottom: calc(54px + env(safe-area-inset-bottom) + 24px);
   }
 }
