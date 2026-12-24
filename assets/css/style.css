@@ -157,7 +157,7 @@ footer {
     bottom: 0;
     left: 0;
     right: 0;
-    height: auto;
+    /*height: auto;*/
     padding-bottom: env(safe-area-inset-bottom);
     justify-content: center;
     gap: 6px;
