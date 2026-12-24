@@ -187,7 +187,7 @@ footer {
   
   .nav-label {
   display: none;
-  font-size: 0.65rem;
+  font-size: 0.85rem;
   margin-top: 2px;
   line-height: 1;
   white-space: nowrap;
@@ -233,9 +233,10 @@ footer {
     gap: 8px;
    }
   }
-
+/*
 @media (orientation: landscape) {
   body {
     padding-bottom: calc(54px + env(safe-area-inset-bottom) + 24px);
   }
 }
+*/
