@@ -1,0 +1,7 @@
+{
+  "name": "Chris Delcuse - Official Website",
+  "short_name": "Chris Delcuse",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone"
+}
