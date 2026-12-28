@@ -199,15 +199,6 @@ footer {
   display: block;
   }
   
-  .nav-item:hover,
-  .nav-item.active {
-    background: var(--accent);
-    color: white;
-    border-color: var(--accent);
-    opacity: 1;
-    transform: translateY(-2px);
-  }
-  
   body {
     padding-bottom: calc(60px + env(safe-area-inset-bottom) + 24px);
   }
