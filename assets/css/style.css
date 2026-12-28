@@ -106,8 +106,9 @@ h1 {
 }
 
 .links {
-  display: inline-flex;
-  max-width: 70px
+  display: grid;
+  flex-direction: column;
+  max-width: 90px
   /*width: 70px;*/
   gap: 8px;
   justify-content: center;
