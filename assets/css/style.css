@@ -207,11 +207,11 @@ footer {
     opacity: 1;
     transform: translateY(-2px);
   }
-  /*
+  
   body {
     padding-bottom: calc(60px + env(safe-area-inset-bottom) + 24px);
   }
-  */
+
   @media (orientation: landscape) {
   .nav-label {
     display: block;
@@ -232,10 +232,3 @@ footer {
     gap: 8px;
    }
   }
-/*
-@media (orientation: landscape) {
-  body {
-    padding-bottom: calc(54px + env(safe-area-inset-bottom) + 24px);
-  }
-}
-*/
