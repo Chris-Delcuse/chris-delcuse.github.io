@@ -107,13 +107,12 @@ h1 {
 
 .links {
   display: inline-flex;
-  flex-direction: column;
-  width: 70px;
+  max-width: 70px
+  /*width: 70px;*/
   gap: 8px;
   justify-content: center;
   margin: 24px 0;
   width: 100%;
-  padding: 45px;
 }
 
 .link {
