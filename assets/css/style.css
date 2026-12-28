@@ -106,15 +106,14 @@ h1 {
 }
 
 .links {
-  display: inline-flex; /* grille */
-  flex-direction: column; /* forcer  passage a la ligne pour chaques elements */
+  display: inline-flex;
+  flex-direction: column;
   width: 70px;
-  /*grid-template-columns: repeat(3, 1fr);*/
   gap: 8px;
   justify-content: center;
   margin: 24px 0;
   width: 100%;
-  padding: 25px;
+  padding: 45px;
 }
 
 .link {
