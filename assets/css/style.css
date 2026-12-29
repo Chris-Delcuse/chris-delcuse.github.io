@@ -108,7 +108,7 @@ h1 {
 .links {
   display: grid;
   flex-direction: column;
-  gap: 46px;
+  gap: 8px;
   justify-content: center;
   margin: 24px 0;
   width: 100%;
