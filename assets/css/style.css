@@ -184,6 +184,18 @@ footer {
   opacity: 0.85;
   line-height: 1;
   }
+
+.nav-item.active::after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--text);
+}
   
   .nav-label {
   display: none;
