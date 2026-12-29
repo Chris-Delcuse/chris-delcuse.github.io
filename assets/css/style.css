@@ -185,17 +185,18 @@ footer {
   line-height: 1;
   }
 
-.nav-item.active::after {
+  .nav-item.active::after {
   content: "";
   position: absolute;
-  bottom: 2px;
+  bottom: 4px; /* Colle le cercle à 4px du bord bas de ton bouton */
   left: 50%;
   transform: translateX(-50%);
-  width: 5px;
-  height: 5px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
-  background-color: var(--text);
-}
+  background-color: red; /* Test en rouge pour le repérer tout de suite */
+  z-index: 10; /* Passe devant l'icône si elle prend toute la place */
+  }
   
   .nav-label {
   display: none;
