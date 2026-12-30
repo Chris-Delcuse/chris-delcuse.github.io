@@ -19,18 +19,4 @@
       "purpose": "any"
     },
   ],
-  "shortcuts": [
-  {
-    "name": "Envoyer un mail",
-    "short_name": "Mail",
-    "url": "mailto:chrisdelcuse@protonmail.com",
-    "icons": [
-      {
-        "src": "data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📧</text></svg>",
-        "sizes": "96x96",
-        "type": "image/svg+xml"
-      }
-     ]
-    }
-  ]
 }
