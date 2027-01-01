@@ -10,7 +10,7 @@ After having my projects and profiles scattered all over the web, this site acts
 * **📲 PWA Format:** Installable directly onto a smartphone's home screen just like a native app.
 
 ## 🛠️ Tech Stack
-* **Languages:** HTML5, CSS3, JavaScript (Vanilla)
+* **Languages:** HTML5, CSS3
 * **Architecture:** Progressive Web App (Web App Manifest)
 * **Hosting:** GitHub Pages
 
