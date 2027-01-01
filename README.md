@@ -3,7 +3,7 @@
 👉 **[View the Live Web App](https://chris-delcuse.github.io)**
 
 ## 💡 The Concept
-After having my projects and profiles scattered all over the web, this site acts as my **central hub**: a modern, interactive digital business card that brings my professional identity and personal passions together in one place.(like David Guetta.)
+After having my projects and profiles scattered all over the web, this site acts as my **central hub**: a modern, interactive digital business card that brings my professional identity and personal passions together in one place.
 
 ## ✨ Features
 * **🏠 Home:** Quick introduction.
