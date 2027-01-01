@@ -11,8 +11,6 @@ This is a promise that I’m working for myself. And anyone who isn’t happy wi
 
 </div>
 
-met moi president jebte demonte tes privilèges et donc ton pays tout entier
-
 ## ✨ Special Features
 
 * **📲 PWA Format:** Installable directly onto a smartphone's home screen just like a native app.
