@@ -11,7 +11,7 @@ After having my projects and profiles scattered all over the web, this site acts
 
 ## 🛠️ Tech Stack
 * **Languages:** HTML5, CSS3, JavaScript (Vanilla)
-* **Architecture:** Progressive Web App (Web App Manifest + Service Worker)
+* **Architecture:** Progressive Web App (Web App Manifest)
 * **Hosting:** GitHub Pages
 
 ## 📱 Fun Fact:
