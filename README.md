@@ -12,7 +12,7 @@
 
 ## 🛠️ Tech Stack
 * **Languages:** HTML5, CSS3
-* **Architecture:** Progressive Web App (Web App Manifest)
+* **Architecture:** Progressive Web App
 * **Hosting:** GitHub Pages
 
 ## 📱 Fun Fact:
