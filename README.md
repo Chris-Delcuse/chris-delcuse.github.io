@@ -11,7 +11,7 @@ After having my projects and profiles scattered all over the web, this site acts
 
 ## ✨ Special Features
 
-* **📲 PWA Format:** Installable directly onto a smartphone's home screen just like a native app.
+* **PWA Format 📲:** Installable directly onto a smartphone's home screen just like a native app.
 
 ## 🛠️ Tech Stack
 * **Languages:** HTML5, CSS3
